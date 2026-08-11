@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Submission Portal</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <div>
+                <h1>Assignment Submission Portal</h1>
+                <p>Submit your coursework, let lecturers grade it, and review results quickly.</p>
+            </div>
+            <nav class="top-nav hidden">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#student-panel" class="nav-link">Student</a>
+                <a href="#lecturer-panel" class="nav-link">Lecturer</a>
+                <a href="#" class="nav-link">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="loginSection" class="login-section">
+        <div class="login-card card">
+            <div class="login-switch">
+                <button id="showLoginBtn" class="tab-button active" type="button">Login</button>
+                <button id="showRegisterBtn" class="tab-button" type="button">Register</button>
+            </div>
+            <div id="loginView">
+                <h2>Login to continue</h2>
+                <p>Use your registered email and password. If you are new, click Register first.</p>
+                <form id="loginForm">
+                    <div class="form-row login-field">
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" type="email" placeholder="student@university.edu" required>
+                    </div>
+                    <div class="form-row login-field">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-row login-field">
+                        <label for="loginRole">Role</label>
+                        <select id="loginRole" required>
+                            <option value="">Select role</option>
+                            <option value="Student">Student</option>
+                            <option value="Lecturer">Lecturer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-button">Login</button>
+                </form>
+            </div>
+            <div id="registerView" class="hidden">
+                <h2>Create a new account</h2>
+                <p>Register now with your full name, email, password, and role.</p>
+                <form id="registerForm">
+                    <div class="form-row login-field">
+                        <label for="registerName">Full Name</label>
+                        <input id="registerName" type="text" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-row login-field">
+                        <label for="registerEmail">Email</label>
+                        <input id="registerEmail" type="email" placeholder="you@university.edu" required>
+                    </div>
+                    <div class="form-row login-field">
+                        <label for="registerPassword">Password</label>
+                        <input id="registerPassword" type="password" placeholder="Choose a password" required>
+                    </div>
+                    <div class="form-row login-field">
+                        <label for="registerRole">Role</label>
+                        <select id="registerRole" required>
+                            <option value="">Select role</option>
+                            <option value="Student">Student</option>
+                            <option value="Lecturer">Lecturer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-button">Register</button>
+                </form>
+            </div>
+            <p class="login-hint">Student login: student@university.edu / student123<br>Lecturer login: lecturer@university.edu / lect123</p>
+        </div>
+    </section>
+
+    <div id="appSection" class="hidden">
+        <section class="portal-header">
+            <div>
+                <p class="eyebrow">University Assignment Portal</p>
+                <h2>One platform for student submissions and lecturer grading.</h2>
+            </div>
+            <div class="role-toggle">
+                <button id="studentBtn" class="role-button active">Student Portal</button>
+                <button id="lecturerBtn" class="role-button">Lecturer Portal</button>
+                <button id="logoutBtn" class="secondary-button hidden">Logout</button>
+            </div>
+            <p id="userGreeting" class="user-greeting hidden"></p>
+        </section>
+        <p class="role-note">Use the portal toggle to switch between student submission and lecturer grading views.</p>
+
+        <main class="container">
+        <section id="student-panel" class="panel">
+            <h2>Student Assignment Submission</h2>
+            <form id="submissionForm" class="card form-card">
+                <div class="form-row">
+                    <label for="studentName">Student Name</label>
+                    <input id="studentName" name="studentName" type="text" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-row">
+                    <label for="studentEmail">Email</label>
+                    <input id="studentEmail" name="studentEmail" type="email" placeholder="example@university.edu" required>
+                </div>
+                <div class="form-row">
+                    <label for="courseName">Course / Module</label>
+                    <select id="courseName" name="courseName" required>
+                        <option value="">Select a course</option>
+                        <option value="CSC 419">CSC 419</option>
+                        <option value="CSC 333">CSC 333</option>
+                        <option value="CSC 305">CSC 305</option>
+                        <option value="CSC 271">CSC 271</option>
+                        <option value="CSC 332">CSC 332</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="assignmentTitle">Assignment Title</label>
+                    <input id="assignmentTitle" name="assignmentTitle" type="text" placeholder="Enter assignment name" required>
+                </div>
+                <div class="form-row">
+                    <label for="submissionFile">Upload PDF</label>
+                    <input id="submissionFile" name="submissionFile" type="file" accept="application/pdf" required>
+                </div>
+                <div class="form-row full-width">
+                    <label for="submissionNotes">Submission Notes</label>
+                    <textarea id="submissionNotes" name="submissionNotes" rows="5" placeholder="Write your submission summary or additional notes..."></textarea>
+                </div>
+                <button type="submit" class="primary-button">Submit Assignment</button>
+            </form>
+
+            <section class="card status-card">
+                <div class="panel-header">
+                    <h3>Your Submissions</h3>
+                    <p>Track status, grades, and feedback here.</p>
+                </div>
+                <div id="studentSubmissions" class="submission-list"></div>
+            </section>
+        </section>
+
+        <section id="lecturer-panel" class="panel hidden">
+            <h2>Lecturer Grading Dashboard</h2>
+            <section class="card status-card">
+                <div class="panel-header">
+                    <h3>Pending Submissions</h3>
+                    <p>Review, grade, and publish feedback to students.</p>
+                </div>
+                <div id="lecturerSubmissions" class="submission-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Local preview only. Data is stored in your browser and will remain until cleared.</p>
+    </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
